@@ -67,7 +67,7 @@ async function getChannel (name) {
   await close()
   const config = await getRabbitConfig()
   _connection = await amqplib.connect({
-    hostname: config.host,
+    hostname: config.publisher_host,
     port: Number(config.port),
     protocol: config.use_ssl === 'true' ? 'amqps' : 'amqp',
     username: config.username,
